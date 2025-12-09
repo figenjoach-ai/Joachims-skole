@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Matematikk 9. Klasse – Lær og øv</title>
+<style>
+body { font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:0; background:linear-gradient(to right,#f0f4f8,#e0f2f1); text-align:center;}
+header { padding:50px 20px; background:linear-gradient(135deg,#1976d2,#64b5f6); color:white; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+h1,h2 { margin:0;} h1{ font-size:2.5em;} p { font-size:1.1em; line-height:1.6;}
+nav { margin:30px auto; display:flex; justify-content:center; flex-wrap:wrap;}
+nav button { margin:15px; padding:20px 35px; border:none; border-radius:25px; font-size:1.2em; font-weight:bold; cursor:pointer; color:white; transition: transform 0.2s, box-shadow 0.2s;}
+nav button:hover { transform:scale(1.05); box-shadow:0 6px 12px rgba(0,0,0,0.3);}
+.btnFigurtall { background:#ff9800;} .btnTallmonstre { background:#03a9f4;} .btnStatistikk { background:#4caf50;} .btnSannsynlighet { background:#e91e63;}
+section, .infoBox { display:none; margin:30px auto; max-width:900px; padding:25px; border-radius:20px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:left; }
+#hjem { display:block; background:white;}
+.infoBox ul { margin-left:20px;}
+.gåTilOppgaver { background-color:#4caf50; color:white; padding:10px 15px; border-radius:12px; border:none; cursor:pointer; margin-top:15px; }
+.gåTilOppgaver:hover { transform:scale(1.05);}
+.ttsButton { margin-top:15px; padding:10px 15px; border-radius:12px; border:none; cursor:pointer; background:#1976d2; color:white; font-weight:bold; transition:0.2s;}
+.ttsButton:hover { transform:scale(1.05);}
+.ttsKontroll { margin-top:10px;}
+.ttsKontroll button { margin-right:5px; padding:6px 12px; border:none; border-radius:8px; cursor:pointer; background:#0d47a1; color:white;}
+.ttsKontroll button:hover { transform:scale(1.05);}
+.oppgaveContainer { margin-top:15px; padding:15px; border-radius:12px; background:linear-gradient(135deg,#fff,#f0f0f0); box-shadow:2px 2px 8px rgba(0,0,0,0.1); transition:0.2s; position:relative; }
+.oppgaveContainer:hover { transform:translateY(-3px); background:linear-gradient(135deg,#fefefe,#e0f7fa);}
+.svarInput { margin-top:10px; padding:6px; width:140px; border-radius:8px; border:1px solid #999;}
+.sjekkKnapp { padding:6px 12px; margin-left:5px; border:none; border-radius:12px; cursor:pointer; color:white; font-weight:bold;}
+.sjekk { background-color:#1e88e5; } .nullstill { background-color:#e53935; }
+.tilbakemelding { margin-top:10px; font-weight:bold; font-size:16px;}
+canvas { display:block; margin:10px auto;}
+footer { margin-top:50px; padding:15px; font-size:0.9em; color:#555;}
+#hjemKnapp { display:none; position:fixed; top:20px; left:20px; background:#1976d2; color:white; border:none; border-radius:8px; padding:10px; cursor:pointer; z-index:1000; }
+#menyIcon { display:none; position:fixed; top:20px; left:20px; font-size:1.5em; cursor:pointer; z-index:1000; color:#1976d2; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Matematikk 9. Klasse</h1>
+  <p>Lær og øv på figurtall, tallmønstre, statistikk og sannsynlighet med interaktive oppgaver.</p>
+</header>
+
+<button id="hjemKnapp" onclick="gåHjem()">🏠 Hjem</button>
+<div id="menyIcon" onclick="visMeny()">☰</div>
+
+<nav>
+  <button class="btnFigurtall" onclick="visTema('figurtall')">Figurtall</button>
+  <button class="btnTallmonstre" onclick="visTema('tallmonstre')">Tallmønstre</button>
+  <button class="btnStatistikk" onclick="visTema('statistikk')">Statistikk</button>
+  <button class="btnSannsynlighet" onclick="visTema('sannsynlighet')">Sannsynlighet</button>
+</nav>
+
+<section id="hjem">
+  <h2>Velkommen!</h2>
+  <p>Denne nettsiden hjelper deg å forstå matematikk på en morsom måte. Du kan:</p>
+  <ul>
+    <li>Lese forklaringer med eksempler.</li>
+    <li>Få teksten lest opp med stemme – pause/fortsett/stopp er tilgjengelig.</li>
+    <li>Løse 15 interaktive oppgaver per tema.</li>
+  </ul>
+  <button class="ttsButton" onclick="lesTekst('#hjem p, #hjem ul li')">🔊 Les opp</button>
+  <div class="ttsKontroll">
+    <button onclick="speechSynthesis.pause()">⏸️ Pause</button>
+    <button onclick="speechSynthesis.resume()">▶️ Fortsett</button>
+    <button onclick="speechSynthesis.cancel()">⏹️ Stopp</button>
+  </div>
+</section>
+
+<!-- Tema-seksjoner -->
+<div id="figurtall" class="infoBox" style="background: linear-gradient(135deg,#ffcc80,#ffb74d); color:#4e342e;">
+  <h2>Figurtall</h2>
+  <p>Figurtall er tall som kan plasseres i geometriske mønstre for å se tallrekker.</p>
+  <ul>
+    <li>Triangulære tall: 1,3,6,10…</li>
+    <li>Kvadrattall: 1,4,9,16…</li>
+  </ul>
+  <button class="gåTilOppgaver" onclick="visOppgaver('figurtall')">Gå til oppgaver</button>
+  <button class="ttsButton" onclick="lesTekst('#figurtall p, #figurtall ul li')">🔊 Les opp</button>
+</div>
+
+<div id="tallmonstre" class="infoBox" style="background: linear-gradient(135deg,#81d4fa,#4fc3f7); color:#0d47a1;">
+  <h2>Tallmønstre</h2>
+  <p>Tallmønstre følger et bestemt mønster. Eksempel:</p>
+  <ul>
+    <li>Aritmetisk: 2,4,6,8…</li>
+    <li>Geometrisk: 3,6,12,24…</li>
+    <li>Fibonacci: 1,1,2,3,5…</li>
+  </ul>
+  <button class="gåTilOppgaver" onclick="visOppgaver('tallmonstre')">Gå til oppgaver</button>
+  <button class="ttsButton" onclick="lesTekst('#tallmonstre p, #tallmonstre ul li')">🔊 Les opp</button>
+</div>
+
+<div id="statistikk" class="infoBox" style="background: linear-gradient(135deg,#a5d6a7,#81c784); color:#1b5e20;">
+  <h2>Statistikk</h2>
+  <p>Statistikk handler om å samle og tolke data. Viktige begreper:</p>
+  <ul>
+    <li>Gjennomsnitt: summen av tall delt på antall tall</li>
+    <li>Median: midterste tallet</li>
+    <li>Typetall: det som forekommer flest ganger</li>
+  </ul>
+  <button class="gåTilOppgaver" onclick="visOppgaver('statistikk')">Gå til oppgaver</button>
+  <button class="ttsButton" onclick="lesTekst('#statistikk p, #statistikk ul li')">🔊 Les opp</button>
+</div>
+
+<div id="sannsynlighet" class="infoBox" style="background: linear-gradient(135deg,#f48fb1,#f06292); color:#880e4f;">
+  <h2>Sannsynlighet</h2>
+  <p>Sannsynlighet viser sjansen for at noe skjer: antall gunstige / totalt antall utfall.</p>
+  <ul>
+    <li>Mynt: kron = 1/2</li>
+    <li>Terning: sjanse for 6 = 1/6</li>
+    <li>Kuletrekking: 3 røde, 2 blå → rød = 3/5</li>
+  </ul>
+  <button class="gåTilOppgaver" onclick="visOppgaver('sannsynlighet')">Gå til oppgaver</button>
+  <button class="ttsButton" onclick="lesTekst('#sannsynlighet p, #sannsynlighet ul li')">🔊 Les opp</button>
+</div>
+
+<!-- Oppgave containere -->
+<div id="oppgaver_figurtall" class="infoBox"></div>
+<div id="oppgaver_tallmonstre" class="infoBox"></div>
+<div id="oppgaver_statistikk" class="infoBox"></div>
+<div id="oppgaver_sannsynlighet" class="infoBox"></div>
+
+<footer>© 2025 – Matematikk for 9. klasse</footer>
+
+<script>
+// Navigasjon
+function visTema(tema){ 
+  document.querySelectorAll('section, .infoBox').forEach(d=>d.style.display='none'); 
+  document.getElementById(tema).style.display='block'; 
+  document.querySelector('nav').style.display='none';
+  document.getElementById('menyIcon').style.display='block';
+  document.getElementById('hjemKnapp').style.display='block';
+}
+function visMeny(){ document.querySelector('nav').style.display='flex'; document.getElementById('menyIcon').style.display='none'; }
+function gåHjem(){ document.querySelectorAll('section, .infoBox').forEach(d=>d.style.display='none'); document.getElementById('hjem').style.display='block'; document.querySelector('nav').style.display='flex'; document.getElementById('menyIcon').style.display='none'; document.getElementById('hjemKnapp').style.display='none'; }
+
+// TTS
+function lesTekst(selector){
+  let elementer=document.querySelectorAll(selector);
+  let tekst=''; elementer.forEach(el=>{ if(el.tagName!=='BUTTON'){ tekst+=el.innerText+' '; }});
+  speechSynthesis.cancel();
+  const tale=new SpeechSynthesisUtterance(tekst);
+  tale.lang='no-NO'; tale.rate=0.95; tale.pitch=1.05;
+  speechSynthesis.speak(tale);
+}
+
+// Oppgaver
+const oppgaverData={
+  figurtall:[...Array(15)].map((_,i)=>({tekst:`Finn ${i+1}. triangulære tallet`,svar:[((i+1)*(i+2)/2)+'' ]})),
+  tallmonstre:[...Array(15)].map((_,i)=>({tekst:`Fullfør tallmønster ${i+1}`,svar:[(i+1)*2+'']})),
+  statistikk:[...Array(15)].map((_,i)=>({tekst:`Finn gjennomsnitt av 1-${i+2}`,svar:[((i+2)*(i+3)/2/(i+2))+'' ], diagram:[...Array(i+2)].map((_,j)=>j+1)})),
+  sannsynlighet:[...Array(15)].map((_,i)=>({tekst:`Sannsynlighet eksempel ${i+1}`,svar:[(1/(i+2)).toFixed(2),'0.'+(1/(i+2)).toFixed(2).split('.')[1]], rød: i+1, blå:2}))
+};
+
+// Vis oppgaver
+function visOppgaver(tema){
+  document.querySelectorAll('section, .infoBox').forEach(d=>d.style.display='none');
+  const container=document.getElementById('oppgaver_'+tema); container.style.display='block'; container.innerHTML='';
+  oppgaverData[tema].forEach((opp,index)=>{
+    const div=document.createElement('div'); div.className='oppgaveContainer';
+    const p=document.createElement('p'); p.textContent=(index+1)+'. '+opp.tekst; div.appendChild(p);
+
+    if(opp.diagram){ const canvas=document.createElement('canvas'); canvas.width=300; canvas.height=150; div.appendChild(canvas); tegnDiagram(canvas, opp.diagram); }
+    if(opp.rød){ const canvas=document.createElement('canvas'); canvas.width=200; canvas.height=50; div.appendChild(canvas); tegnSannsynlighet(canvas, opp.rød, opp.blå); }
+    if(tema==='tallmonstre'){ const canvas=document.createElement('canvas'); canvas.width=200; canvas.height=50; div.appendChild(canvas); tegnNummerlinje(canvas,index+1);}
+
+    const input=document.createElement('input'); input.className='svarInput'; div.appendChild(input);
+    const btnSjekk=document.createElement('button'); btnSjekk.className='sjekkKnapp sjekk'; btnSjekk.textContent='Sjekk svar'; div.appendChild(btnSjekk);
+    const btnNull=document.createElement('button'); btnNull.className='sjekkKnapp nullstill'; btnNull.textContent='Nullstill'; div.appendChild(btnNull);
+    const feedback=document.createElement('div'); feedback.className='tilbakemelding'; div.appendChild(feedback);
+
+    function sjekkSvar(){ 
+      let svar=input.value.trim().replace(',','.').toLowerCase();
+      let riktig=opp.svar.some(s=>s.replace(',','.').toLowerCase()===svar);
+      feedback.textContent=riktig?"✅ Riktig!":"❌ Feil. Riktig: "+opp.svar[0];
+      feedback.style.color=riktig?"green":"red";
+    }
+    btnSjekk.addEventListener('click',sjekkSvar);
+    btnNull.addEventListener('click',()=>{input.value=''; feedback.textContent='';});
+    input.addEventListener('keypress',e=>{if(e.key==='Enter'){sjekkSvar();}});
+    container.appendChild(div);
+  });
+}
+
+// Visualiseringer
+function tegnDiagram(canvas,tallArray){
+  const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height);
+  const bredde=canvas.width/tallArray.length-10; const maxTall=Math.max(...tallArray);
+  tallArray.forEach((tall,i)=>{ const høyde=(tall/maxTall)*(canvas.height-20); ctx.fillStyle='#4caf50'; ctx.fillRect(i*(bredde+10)+10,canvas.height-høyde,bredde,høyde); ctx.fillStyle='#000'; ctx.fillText(tall,i*(bredde+10)+15,canvas.height-høyde-5);});
+}
+function tegnSannsynlighet(canvas,rød,blå){ const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); const total=rød+blå; const bredde=canvas.width/total; const høyde=canvas.height; for(let i=0;i<total;i++){ ctx.fillStyle=i<rød?'#e53935':'#1e88e5'; ctx.fillRect(i*bredde,0,bredde,høyde); }}
+function tegnNummerlinje(canvas,n){ const ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle='#03a9f4'; for(let i=1;i<=n+2;i++){ ctx.fillRect(10+i*15,canvas.height/2,10,10); ctx.fillText(i,10+i*15,canvas.height/2-5); }}
+</script>
+
+</body>
+</html>
